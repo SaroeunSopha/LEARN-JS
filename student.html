@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/src/output.css">
+</head>
+<body>
+    
+    <form class="w-150 m-auto p-10 border rounded-3xl mt-20 border-gray-600 ">
+        <h1 class="text-center font-medium text-3xl ">Information Student</h1>
+       
+        <div class="grid grid-cols-2 gap-2 mt-5">
+            <div class="">
+                 <label class="text-xl font-medium">Name</label><br>
+                 <input class="border rounded-3xl p-1 pl-4 w-full" type="text" id="name">
+            </div>
+            <div class="">
+                 <label class="text-xl font-medium">Gender</label><br>
+                 <input class="border rounded-3xl p-1 pl-4 w-full" type="text" id="gender">
+            </div>
+            <div class="">
+                 <label class="text-xl font-medium">PHP</label><br>
+                 <input class="border rounded-3xl p-1 pl-4 w-full" type="text" id="php">
+            </div>
+            <div class="">
+                 <label class="text-xl font-medium">CSS</label><br>
+                 <input class="border rounded-3xl p-1 pl-4 w-full" type="text" id="css">
+            </div>
+            <div class="">
+                 <label class="text-xl font-medium">JS</label><br>
+                 <input class="border rounded-3xl p-1 pl-4 w-full" type="text" id="js">
+            </div>
+            <div class="">
+                 <label class="text-xl font-medium">HTML</label><br>
+                 <input class="border rounded-3xl p-1 pl-4 w-full" type="text" id="html">
+            </div>
+
+        </div>
+                    
+        <button type="button" class="w-full p-1 mt-4 bg-blue-800 text-red-50 text-2xl font-medium border rounded-3xl " onclick="Student()">Submit</button>
+ 
+    </form>
+
+    <div class="w-300 border m-auto mt-10">
+            <table class="w-full">
+                <tr>
+                    <th colspan="10" class="text-2xl p-2">Student List</th>
+                </tr>
+                <tr class="border text-xl">
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Gender</th>
+                    <th>PHP</th>
+                    <th>CSS</th>
+                    <th>JS</th>
+                    <th>HTML</th>
+                    <th>Total</th>
+                    <th>Average</th>
+                    <th>Grade</th>
+                </tr>
+
+                <tbody class="border" id="result" >
+                    
+                </tbody>
+
+            </table>
+    </div>
+
+    <script>
+        
+        let id = 0;
+        function Student(){
+            id++;
+            let name = document.getElementById("name").value;
+            let gender = document.getElementById("gender").value;
+            let php = parseFloat(document.getElementById("php").value);
+            let css = parseFloat(document.getElementById("css").value);
+            let js = parseFloat(document.getElementById("js").value);
+            let html = parseFloat(document.getElementById("html").value);
+
+            let total = php + css + js + html;
+            let average = total / 4;
+
+            let grade;
+            if(average >= 90){
+                grade = "A";
+            }else if(average >= 80){
+                grade = "B";
+            }else if(average >= 70){
+                grade = "C";
+            }else if(average >= 60){
+                grade = "D";
+            }else{
+                grade = "F";
+            }
+
+            document.getElementById("result").innerHTML += `
+                <tr class="border">
+                    <th>${id}</th>
+                    <th>${name}</th>
+                    <th>${gender}</th>
+                    <th>${php}</th>
+                    <th>${css}</th>
+                    <th>${js}</th>
+                    <th>${html}</th>
+                    <th>${total}</th>
+                    <th>${average.toFixed(2)}</th>
+                    <th>${grade}</th>
+                </tr>
+            `;
+        }
+    </script>
+</body>
+</html>

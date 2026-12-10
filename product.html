@@ -38,10 +38,10 @@
             </div>
 
         </div>
-            <div class="mt-2">
-                 <label class="text-xl font-medium">Product Image</label><br>
-                 <input class="border rounded-3xl p-1 pl-4 w-full" type="text" id="img">
-            </div>
+        <div class="mt-2">
+            <label class="text-xl font-medium">Product Image</label><br>
+                <input class="border rounded-3xl p-2 pl-4 w-full" type="text" id="img">
+        </div>
              
         
         <button type="button" class="w-full p-1 mt-4 bg-blue-800 text-red-50 text-2xl font-medium border rounded-3xl " onclick="Product()">Submit</button>
@@ -72,6 +72,10 @@
                 <tbody class="border" id="result" >
                     
                 </tbody>
+
+                <tr>
+                   <th class="text-xl" id="totalpayment">Total:</th> 
+                </tr>
             </table>
         </div>
 
@@ -85,6 +89,8 @@
             let code = document.getElementById("code").value;
             let img = document.getElementById("img").value;
             let dis;
+
+            let totalpayment = document.getElementById("totalpayment").innerHTML;            
 
             let total = qty * price;
 
@@ -102,6 +108,7 @@
 
             let pay = total - (total * dis)/100;
 
+            document.getElementById("totalpayment").innerHTML = `Total: $${pay}`;
             document.getElementById("result").innerHTML += `
             <tr class="border">
                         <th>${code}</th>
@@ -109,11 +116,11 @@
                         <th class="w-20 h-20 overflow-hidden"><img class="w-full h-full object-cover" src=${img} alt=""></th>
                         <th>${brand}</th>
                         <th>${category}</th>
-                        <th>${price}</th>
+                        <th>$${price}</th>
                         <th>${qty}</th>
-                        <th>${dis}</th>
-                        <th>${total}</th>
-                        <th>${pay}</th>
+                        <th>${dis}%</th>
+                        <th>$${total}</th>
+                        <th>$${pay}</th>
              </tr>
             `;
             
